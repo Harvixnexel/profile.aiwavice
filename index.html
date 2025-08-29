@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Z62C51V01Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-Z62C51V01Z');
+</script>
+    <!-- Favicon -->
+  <link rel="icon" href="image/logo.png" type="image/png">
+</head>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Wavice - Solusi Bisnis Digital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #000;
+            color: white;
+        }
+        
+        .navbar-blur {
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+        
+        .hero-section {
+            background-image: url('image/hero\ section.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .card-hover:hover {
+            transform: scale(1.03);
+            transition: transform 0.3s ease;
+        }
+        
+        .fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out, opacity 0.4s ease-out;
+            opacity: 0;
+        }
+        
+        .accordion-content.open {
+            max-height: 500px;
+            opacity: 1;
+        }
+        
+        .accordion-icon {
+            transition: transform 0.3s ease;
+        }
+        
+        .accordion-icon.open {
+            transform: rotate(90deg);
+        }
+        
+        /* Custom bullet points */
+        .custom-bullet {
+            position: relative;
+            padding-left: 1.5em;
+        }
+        
+        .custom-bullet::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #3ABEF9;
+        }
+        
+        .gold-bullet::before {
+            color: #FFD700;
+        }
+        
+        /* Mobile menu animation */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease-out;
+        }
+        
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+        
+        /* Card fade animation for mobile */
+        @media (max-width: 768px) {
+            .fade-up {
+                opacity: 0;
+                transform: translateY(20px);
+                animation: fadeUp 0.6s forwards;
+            }
+            
+            @keyframes fadeUp {
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+            
+            .fade-up:nth-child(1) { animation-delay: 0.1s; }
+            .fade-up:nth-child(2) { animation-delay: 0.2s; }
+            .fade-up:nth-child(3) { animation-delay: 0.3s; }
+            .fade-up:nth-child(4) { animation-delay: 0.4s; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 w-full navbar-blur z-50 py-4 px-6 transition-all duration-300">
+        <div class="flex justify-between items-center max-w-7xl mx-auto">
+            <!-- Logo -->
+            <a href="#" class="flex items-center">
+                <img src="image/Navi.png" alt="AI Wavice Logo" class="square-full h-10 w-10 md:h-12 md:w-12">
+            <a>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="text-white hover:text-[#3ABEF9] transition-colors duration-200 font-medium">Beranda</a>
+                <a href="#solutions" class="text-white hover:text-[#3ABEF9] transition-colors duration-200 font-medium">Solusi</a>
+                <a href="#testimonials" class="text-white hover:text-[#3ABEF9] transition-colors duration-200 font-medium">Testimoni</a>
+                <a href="#pricing" class="text-white hover:text-[#3ABEF9] transition-colors duration-200 font-medium">Harga</a>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="md:hidden text-white focus:outline-none">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+    </nav>
+    
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu fixed inset-y-0 right-0 w-64 bg-[rgba(0,0,0,0.8)] backdrop-blur-md z-50 p-6 pt-16">
+        <button id="close-menu" class="absolute top-4 right-4 text-white">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+        </button>
+        
+        <div class="flex flex-col space-y-6 mt-8">
+            <a href="#home" class="text-white hover:text-[#3ABEF9] transition-colors duration-200 text-lg">Beranda</a>
+            <a href="#solutions" class="text-white hover:text-[#3ABEF9] transition-colors duration-200 text-lg">Solusi</a>
+            <a href="#testimonials" class="text-white hover:text-[#3ABEF9] transition-colors duration-200 text-lg">Testimoni</a>
+            <a href="#pricing" class="text-white hover:text-[#3ABEF9] transition-colors duration-200 text-lg">Harga</a>
+        </div>
+    </div>
+    
+    <!-- Hero Section -->
+    <section id="home" class="hero-section pt-24 pb-16 md:pt-32 md:pb-24" style="background-image: url('image/hero\ section.png');">
+    <div class="hero-overlay py-12 md:py-24">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h1 class="text-[6vw] md:text-5xl font-bold mb-4 text-white">
+    <span class="block mb-2">MULAI TURUNKAN BIAYA </span>
+    <span class="block">UNTUK TINGKATKAN PROFIT DARI BISNISMU</span>
+</h1>
+ <!-- Tombol container -->
+            <div class="flex justify-center gap-4">
+                <!-- Tombol Ambil Solusinya -->
+                <a href="https://wa.me/6281343000231?text=Halo%20Nexel,%20saya%20tertarik%20dengan%20solusi%20AI%20untuk%20membantu%20bisnis%20saya.%20Bisa%20dibantu%20untuk%20konsultasinya?"
+                   target="_blank"
+                   class="fade-in inline-block bg-[#3ABEF9] hover:bg-[#2da8e0] text-black font-bold py-3 px-8 rounded-full transition-colors duration-300">
+                    Ambil Solusi AI
+                </a>
+        </div>
+    </div>
+</section>
+    
+    <!-- Solutions Section -->
+    <section id="solutions" class="py-16 px-4 md:px-8 bg-black">
+    <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Solusi yang Kami tawarkan</h2>
+            <p class="text-gray-300 max-w-2xl mx-auto">Kami Tidak memberi solusi yang canggih tapi yang Membantu & bersifat end to end</p>
+        </div>
+
+        <div class="solution-cards-wrapper grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+            
+           <!-- Card 1: Private Konsultasi -->
+<div class="solution-card bg-black rounded-xl p-6 shadow-[0_4px_20px_rgba(255,255,255,0.1)] flex flex-col justify-between">
+    <!-- Header -->
+    <div class="flex items-center gap-4 mb-5">
+        <img src="image/konsul.png" alt="Private Konsultasi" class="h-12 w-12 rounded-md shrink-0">
+        <h3 class="text-xl font-bold text-white">Private Konsultasi</h3>
+    </div>
+
+    <!-- Deskripsi -->
+    <p class="text-gray-300 mb-6">
+        Kami melihat kondisi bisnis Anda dan menggali Masalah atau kebutuhan yang ada, untuk kami berikan solusi yang tepat.
+    </p>
+
+    <!-- Manfaat -->
+    <div class="mb-6">
+      <p class="text-[#3ABEF9] font-medium mb-3">Manfaat</p>
+                        <ul class="space-y-2 mb-6">
+                            <li class="custom-bullet">Bisnis anda mendapatkan arahan untuk bisa jalan di era AI</li>
+                            <li class="custom-bullet">Anda bisa tau apa yang kurang dibisnis anda</li>
+                            <li class="custom-bullet">Implementasi bisa sesuai karena kita bantu cari solusi yang tepat</li>
+                        </ul>
+    </div>
+
+    <!-- Tombol tengah -->
+    <div class="mt-auto flex justify-left">
+        <a href="PDF/AI Marketing.pdf" class="inline-block bg-[#3ABEF9] hover:bg-[#2da8e0] text-black font-medium py-2 px-6 rounded-full transition-colors duration-200">
+            Lihat lebih detail
+        </a>
+    </div>
+</div>
+
+<!-- Card 2: AI Marketing -->
+<div class="solution-card bg-black rounded-xl p-6 shadow-[0_4px_20px_rgba(255,255,255,0.1)] flex flex-col justify-between">
+    <!-- Header -->
+    <div class="flex items-center gap-4 mb-5">
+        <img src="image/marketing.png" alt="AI Marketing" class="h-12 w-12 rounded-md shrink-0">
+        <h3 class="text-xl font-bold text-white">AI Marketing</h3>
+    </div>
+
+    <!-- Deskripsi -->
+    <p class="text-gray-300 mb-6">
+        Kami bantu bangun ekosistem divisi Marketing yang berjalan efisien dan hemat budget untuk meningkatkan omzet.
+    </p>
+
+    <!-- Manfaat -->
+    <div class="mb-6">
+          <p class="text-[#3ABEF9] font-medium mb-3">Manfaat</p>
+                        <ul class="space-y-2 mb-6">
+                            <li class="custom-bullet">Mendapatkan Strategy cara memanfaatkan AI dalam Pemasaran</li>
+                            <li class="custom-bullet">Mengurangi Pekerjaan repetitif dengan AI Automation</li>
+                            <li class="custom-bullet">Meningkatkan value marketing dengan Bantuan AI</li>
+                        </ul>
+    </div>
+
+    <!-- Tombol tengah -->
+    <div class="mt-auto flex justify-left">
+        <a href="PDF/AI Marketing.pdf" class="inline-block bg-[#3ABEF9] hover:bg-[#2da8e0] text-black font-medium py-2 px-6 rounded-full transition-colors duration-200">
+            Lihat lebih detail
+        </a>
+    </div>
+</div>
+
+<!-- Card 3: Customer Services AI -->
+<div class="solution-card bg-black rounded-xl p-6 shadow-[0_4px_20px_rgba(255,255,255,0.1)] flex flex-col justify-between">
+    <!-- Header -->
+    <div class="flex items-center gap-4 mb-5">
+        <img src="image/operator.png" alt="Customer Services AI" class="h-12 w-12 rounded-md shrink-0">
+        <h3 class="text-xl font-bold text-white">Customer Services AI</h3>
+    </div>
+
+    <!-- Deskripsi -->
+    <p class="text-gray-300 mb-6">
+        Balas chat ratusan pelanggan secara otomatis, 24 jam nonstop, dengan respon yang bisa memahami kebutuhan pelanggan dan meningkatkan peluang closing.
+    </p>
+
+    <!-- Manfaat -->
+    <div class="mb-6">
+       <p class="text-[#3ABEF9] font-medium mb-3">Manfaat</p>
+                        <ul class="space-y-2 mb-6">
+                            <li class="custom-bullet">Gaji dibawah Rp 100.000/bulan</li>
+                            <li class="custom-bullet">Kerja 24 jam dan fast respon</li>
+                            <li class="custom-bullet">Bantu pelanggan lebih puas dan naikin rate closing</li>
+                        </ul>
+    </div>
+
+    <!-- Tombol tengah -->
+    <div class="mt-auto flex justify-left">
+        <a href="PDF/cs.pdf" class="inline-block bg-[#3ABEF9] hover:bg-[#2da8e0] text-black font-medium py-2 px-6 rounded-full transition-colors duration-200">
+            Lihat lebih detail
+        </a>
+    </div>
+</div>
+
+<!-- Card 4: Sistem Order -->
+<div class="solution-card bg-black rounded-xl p-6 shadow-[0_4px_20px_rgba(255,255,255,0.1)] flex flex-col justify-between">
+    <!-- Header -->
+    <div class="flex items-center gap-4 mb-5">
+        <img src="image/Funnel.png" alt="Sistem Order" class="h-12 w-12 rounded-md shrink-0">
+        <h3 class="text-xl font-bold text-white">Sistem Order</h3>
+    </div>
+
+    <!-- Deskripsi -->
+    <p class="text-gray-300 mb-6">
+        Kami bangun website & landing page yang dirancang khusus bukan hanya untuk tampilan, tapi untuk bantu meningkatkan penjualan secara sistematis.
+    </p>
+
+    <!-- Manfaat -->
+    <div class="mb-6">
+        <p class="text-[#3ABEF9] font-medium mb-3">Manfaat</p>
+                        <ul class="space-y-2 mb-6">
+                            <li class="custom-bullet">Punya alur pemesanan yang lebih rapi dan terarah</li>
+                            <li class="custom-bullet">Punya identitas bisnis yang kuat dan dipercaya pelanggan</li>
+                            <li class="custom-bullet">Website yang dibuat untuk naikin sales,bukan jadi pajangan</li>
+                        </ul>
+    </div>
+
+    <!-- Tombol tengah -->
+    <div class="mt-auto flex justify-left">
+        <a href="PDF/order.pdf" class="inline-block bg-[#3ABEF9] hover:bg-[#2da8e0] text-black font-medium py-2 px-6 rounded-full transition-colors duration-200">
+            Lihat lebih detail
+        </a>
+    </div>
+</div>
+
+ </div>
+    </div>
+</section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-16 px-4 md:px-8 bg-black">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Apa Kata Mereka</h2>
+                <p class="text-gray-300 max-w-2xl mx-auto">Dengar langsung dari para owner yang telah menggunakan solusi kami</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-black rounded-xl p-6 border border-white border-opacity-20 fade-up">
+                    <div class="flex items-center mb-4">
+                        <img src="image/WhatsApp Image 2025-06-07 at 19.48.38.jpeg" alt="Azam" class="rounded-full h-12 w-12 border border-gray-500">
+                        <div class="ml-4">
+                            <h4 class="text-white font-medium">Azam</h4>
+                            <p class="text-gray-400 text-sm font-bold">Konter digital</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 italic">"Biasanya kalau bikin landing page itu cuma jadi katalog. Tapi sistem yang dibangun tim AI Wavice ini beda semuanya diatur dari konten sampai cara balas chat otomatis. Hasilnya, closing naik tanpa harus nambah tim."</p>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="bg-black rounded-xl p-6 border border-white border-opacity-20 fade-up">
+                    <div class="flex items-center mb-4">
+                        <img src="image/mm.jpeg" alt="Melda" class="rounded-full h-12 w-12 border border-gray-500">
+                        <div class="ml-4">
+                            <h4 class="text-white font-medium">Melda</h4>
+                            <p class="text-gray-400 text-sm font-bold">OnlineShop</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 italic">"Saya nggak ngerti teknologi, tapi ternyata sistemnya gampang dipakai dan langsung jalan. Chat dari pelanggan sekarang dibalas otomatis, order juga lebih teratur. Nggak nyangka bisa serapi ini tanpa tambah karyawan."</p>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="bg-black rounded-xl p-6 border border-white border-opacity-20 fade-up">
+                    <div class="flex items-center mb-4">
+                        <img src="image/s.jpeg" alt="Salsa" class="rounded-full h-12 w-12 border border-gray-500">
+                        <div class="ml-4">
+                            <h4 class="text-white font-medium">Salsa</h4>
+                            <p class="text-gray-400 text-sm font-bold">Usaha jajanan kekinian</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 italic">"Dulu kami jualan cuma lewat chat manual, balesnya lama dan kadang pelanggan hilang. Sekarang sistemnya udah otomatis dari promosi, balas chat, sampai order masuk semua lancar. Hemat waktu, hasil lebih banyak"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-16 px-4 md:px-8 bg-black">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-12 text-center">Harga & Benefit</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Package 1 -->
+                <div class="bg-black rounded-xl p-6 border border-white border-opacity-20 shadow-[0_4px_20px_rgba(255,255,255,0.1)]">
+                    <div class="flex flex-col h-full">
+                        <h3 class="text-xl font-bold text-white mb-2">Customer Services AI</h3>
+                        <p class="text-white text-lg font-medium mb-1">Mulai Rp 1.000.000/Setup</p>
+                        <div class="h-px bg-white bg-opacity-20 my-1"></div>
+                        
+                        <ul class="space-y-3 mb-6">
+                            <li class="custom-bullet">Free Private Konsultasi</li>
+                            <li class="custom-bullet">Sistem Costomer Services AI</li>
+                            <li class="custom-bullet">Sistem Teknikal Support AI</li>
+                            <li class="custom-bullet">Siap pakai 1 bulan</li>
+                            <li class="custom-bullet">Kami bantu tata alur masuk costomer hingga closing</li>
+                            <li class="custom-bullet">Sistem otomatis follow up pelanggan</li>
+                            <li class="custom-bullet">Sistem notif pesanan</li>
+                            <li class="custom-bullet">Memiliki landing page/Website profesional</li>
+                        </ul>
+                        
+                        <div class="mt-auto">
+                            <p class="text-gray-400 text-sm mb-4">Noted:Biaya bisa lebih fleksibel dan sudah teramasuk biaya tools</p>
+                            <a href="https://wa.me/6281343000231?text=Halo%20Nexel,%20saya%20tertarik%20dengan%20paket%20Customer%20Services%20AI" target="_blank" class="inline-block bg-[#3ABEF9] hover:bg-[#2da8e0] text-black font-medium py-2 px-6 rounded-full transition-colors duration-300 w-full text-center">
+                                Mau Ini
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Package 2 (Top) -->
+                <div class="bg-black rounded-xl p-6 border border-[#3ABEF9] shadow-[0_4px_20px_rgba(58,190,249,0.2)] relative">
+                    <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-[#3ABEF9] text-black font-bold px-4 py-1 rounded-full text-xs">
+                        TOP
+                    </div>
+                    <div class="flex flex-col h-full">
+                        <h3 class="text-xl font-bold text-white mb-2">Up Marketing</h3>
+                        <p class="text-[#3ABEF9] text-lg font-medium mb-1">Mulai Rp 1.000.000/Setup</p>
+                        <div class="h-px bg-white bg-opacity-20 my-1"></div>
+                        
+                        <ul class="space-y-3 mb-6">
+                            <li class="custom-bullet">Free Private Konsultasi</li>
+                            <li class="custom-bullet">Ikuti sesi panduan marketing AI</li>
+                            <li class="custom-bullet">Gratis rekaman sesi untuk diputar ulang</li>
+                            <li class="custom-bullet">Punya funnel dari buat content hingga leads masuk</li>
+                            <li class="custom-bullet">Bantu optimasi identitas brand bisnis anda</li>
+                            <li class="custom-bullet">Free Tools siap pakai untuk iklan, konten, dan desain</li>
+                            <li class="custom-bullet">Punya Sistem Jadwal Content yang jalan otomatis</li>
+                            <li class="custom-bullet">Kami buatkan asisten pribadi untuk bantu bisnis kamu</li>
+                        </ul>
+                        
+                        <div class="mt-auto">
+                            <p class="text-gray-400 text-sm mb-4">Noted:Biaya bisa lebih fleksibel dan sudah teramasuk biaya tools</p>
+                            <a href="https://wa.me/6281343000231?text=Halo%20Nexel,%20saya%20tertarik%20dengan%20paket%20Smart%20System" target="_blank" class="inline-block bg-[#3ABEF9] hover:bg-[#2da8e0] text-black font-medium py-2 px-6 rounded-full transition-colors duration-300 w-full text-center">
+                                Mau Ini
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Package 3 -->
+                <div class="bg-black rounded-xl p-6 border border-white border-opacity-20 shadow-[0_4px_20px_rgba(255,255,255,0.1)]">
+                    <div class="flex flex-col h-full">
+                        <h3 class="text-xl font-bold text-white mb-2">Smart System</h3>
+                        <p class="text-white text-lg font-medium mb-1">Mulai Rp 1.900.000/Setup</p>
+                        <div class="h-px bg-white bg-opacity-20 my-1"></div>
+                        
+                        <ul class="space-y-3 mb-6">
+                            <li class="custom-bullet">Free Private Konsultasi</li>
+                            <li class="custom-bullet">Dapat full paket Costomer Services AI</li>
+                            <li class="custom-bullet">Dapat full paket Up Marketing</li>
+                            <li class="custom-bullet">Punya sistem yang rapih dari Marketing hingga pembayaran</li>
+                        </ul>
+                        <div class="mt-auto">
+                            <p class="text-gray-400 text-sm mb-4">Noted:Biaya bisa lebih fleksibel dan sudah teramasuk biaya tools</p>
+                            <a href="https://wa.me/6281343000231?text=Halo%20Nexel,%20saya%20tertarik%20dengan%20paket%20AI%20Agent%20Marketing" target="_blank" class="inline-block bg-[#3ABEF9] hover:bg-[#2da8e0] text-black font-medium py-2 px-6 rounded-full transition-colors duration-300 w-full text-center">
+                                Mau Ini
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Package 4 -->
+                <div class="bg-black rounded-xl p-6 border border-white border-opacity-20 shadow-[0_4px_20px_rgba(255,255,255,0.1)]">
+                    <div class="flex flex-col h-full">
+                        <h3 class="text-xl font-bold text-white mb-2">Pemeliharaan</h3>
+                        <p class="text-white text-lg font-medium mb-1">Mulai Rp 300.000/Maintenance</p>
+                        <div class="h-px bg-white bg-opacity-20 my-1"></div>
+                        
+                        <ul class="space-y-3 mb-6">
+                            <li class="custom-bullet">Free penjelasan secara lengkap</li>
+                            <li class="custom-bullet">Melakukan pengecekan secara menyeluruh</li>
+                            <li class="custom-bullet">Melakukan pemeliharaan dan juga perbaikan</li>
+                        </ul>
+                        
+                        <div class="mt-auto">
+                            <p class="text-gray-400 text-sm mb-4">Noted:Biaya bisa lebih fleksibel dan sudah teramasuk biaya tools</p>
+                            <a href="https://wa.me/6281343000231?text=Halo%20Nexel,%20saya%20mau%20melakukan%20Pemeliharaan" target="_blank" class="inline-block bg-[#3ABEF9] hover:bg-[#2da8e0] text-black font-medium py-2 px-6 rounded-full transition-colors duration-300 w-full text-center">
+                                Mau Ini
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+<!-- FAQ Section -->
+<section class="py-16 px-4 md:px-8 bg-black">
+  <div class="max-w-4xl mx-auto">
+    <h2 class="text-3xl md:text-4xl font-bold text-white mb-12 text-center">Pertanyaan Umum</h2>
+
+    <div class="space-y-4">
+      <!-- FAQ Item 1 -->
+      <div class="bg-black bg-opacity-30 backdrop-blur-md rounded-xl border border-white border-opacity-20 p-6">
+        <button class="accordion-toggle w-full flex justify-between items-center focus:outline-none">
+          <span class="text-gray-200 md:text-white text-lg font-semibold text-left">
+            Kalau saya gak ngerti cara setting AI-nya, bisa tetap jalan?
+          </span>
+          <svg class="accordion-icon w-8 h-8 md:w-6 md:h-6 text-white transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+          </svg>
+        </button>
+        <div class="accordion-content">
+          <p class="text-white mt-4 leading-relaxed">
+            Bisa. Sistem sudah disiapkan dan ditraining khusus sesuai kebutuhan Anda. Anda tinggal pakai, tanpa perlu utak-atik teknis.
+          </p>
+        </div>    
+      </div>
+
+      <!-- FAQ Item 2 -->
+      <div class="bg-black bg-opacity-30 backdrop-blur-md rounded-xl border border-white border-opacity-20 p-6">
+        <button class="accordion-toggle w-full flex justify-between items-center focus:outline-none">
+          <span class="text-gray-200 md:text-white text-lg font-semibold text-left">
+            Saya gak ngerti tools AI, apakah nanti bisa tetap jalanin sistemnya?
+          </span>
+          <svg class="accordion-icon w-8 h-8 md:w-6 md:h-6 text-white transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+          </svg>
+        </button>
+        <div class="accordion-content">
+          <p class="text-white mt-4 leading-relaxed">
+            Bisa. Paket ini sudah termasuk panduan praktis dan contoh tools yang gampang dipakai. Semua diarahkan step by step.
+          </p>
+        </div>
+      </div>
+
+      <!-- FAQ Item 3 -->
+      <div class="bg-black bg-opacity-30 backdrop-blur-md rounded-xl border border-white border-opacity-20 p-6">
+        <button class="accordion-toggle w-full flex justify-between items-center focus:outline-none">
+          <span class="text-gray-200 md:text-white text-lg font-semibold text-left">
+            Apakah saya harus ngerti cara pakai semua fitur itu?
+          </span>
+          <svg class="accordion-icon w-8 h-8 md:w-6 md:h-6 text-white transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+          </svg>
+        </button>
+        <div class="accordion-content">
+          <p class="text-white mt-4 leading-relaxed">
+            Tidak harus. Semua akan kami training dengan bahasa sederhana dan panduan praktis. Anda tinggal jalankan dan awasi hasilnya.
+          </p>
+        </div>
+      </div>
+
+      <!-- FAQ Item 4 -->
+      <div class="bg-black bg-opacity-30 backdrop-blur-md rounded-xl border border-white border-opacity-20 p-6">
+        <button class="accordion-toggle w-full flex justify-between items-center focus:outline-none">
+          <span class="text-gray-200 md:text-white text-lg font-semibold text-left">
+            Kalau saya gak paham teknis, apakah bisa minta bantuan update sistem tanpa utak-atik sendiri?
+          </span>
+          <svg class="accordion-icon w-8 h-8 md:w-6 md:h-6 text-white transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+          </svg>
+        </button>
+        <div class="accordion-content">
+          <p class="text-white mt-4 leading-relaxed">
+            Ya, bisa. Paket pemeliharaan dirancang khusus untuk bantu Anda update, revisi, atau tambah fitur tanpa perlu mengerti proses teknisnya. Cukup jelaskan kebutuhannya, tim kami yang atur semuanya.
+          </p>
+        </div>
+      </div>
+
+      <!-- FAQ Item 5 -->
+      <div class="bg-black bg-opacity-30 backdrop-blur-md rounded-xl border border-white border-opacity-20 p-6">
+        <button class="accordion-toggle w-full flex justify-between items-center focus:outline-none">
+          <span class="text-gray-200 md:text-white text-lg font-semibold text-left">
+            Saya cuma ngerti pakai sistemnya aja, kalau ada error atau perubahan harus gimana?
+          </span>
+          <svg class="accordion-icon w-8 h-8 md:w-6 md:h-6 text-white transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+          </svg>
+        </button>
+        <div class="accordion-content">
+          <p class="text-white mt-4 leading-relaxed">
+            Anda tinggal hubungi kami. Di paket pemeliharaan, Anda akan dibantu jika ada error, perubahan alur kerja, atau tambahan fitur baru. Kami tangani dari sisi sistem, Anda cukup fokus menjalankan bisnis.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+    
+    <!-- Footer -->
+    <footer class="bg-[#0D1117] text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between mb-10">
+                <!-- Brand + Sosial Media -->
+                <div class="mb-8 md:mb-0">
+                    <!-- AI Wavice Text -->
+                    <a href="#" class="text-2xl font-bold text-white mb-4 inline-block">AI Wavice</a>
+                    
+                    <!-- Sosmed Icons (rapat seperti Community) -->
+                    <div class="flex space-x-6 mt-2">
+                        <!-- WhatsApp -->
+                        <a href="https://wa.me/6285254082750?text=Saya%20mau%20konsultasi%20kak" target="_blank" class="hover:text-green-400 transition-colors duration-300">
+                            <i class="fab fa-whatsapp text-xl"></i>
+                        </a>
+                        <!-- Instagram -->
+                        <a href="https://www.instagram.com/ai.waveid" target="_blank" class="hover:text-pink-400 transition-colors duration-300">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <!-- TikTok -->
+                        <a href="https://www.tiktok.com/@ai.wave07" target="_blank" class="hover:text-blue-200 transition-colors duration-300">
+                            <i class="fab fa-tiktok text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Navigation -->
+                <div class="mb-8 md:mb-0">
+                    <h3 class="text-lg font-bold mb-4">Navigation</h3>
+                    <ul class="flex flex-col space-y-2">
+                        <a href="#home" class="hover:text-[#3ABEF9] transition-colors duration-200">Beranda</a>
+                        <a href="#solutions" class="hover:text-[#3ABEF9] transition-colors duration-200">Solusi</a>
+                        <a href="#testimonials" class="hover:text-[#3ABEF9] transition-colors duration-200">Testimoni</a>
+                        <a href="#pricing" class="hover:text-[#3ABEF9] transition-colors duration-200">Harga</a>
+                    </ul>
+                </div>
+                
+                <!-- Community -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Community</h3>
+                    <div class="flex space-x-6 items-center">
+                        <a href="https://discord.gg/65rZWCAy" target="_blank" class="text-gray-400 hover:text-[#3ABEF9] transition-colors duration-300">
+                            <i class="fab fa-discord text-xl"></i>
+                        </a>
+                        <a href="https://www.notion.so/Prompt-AI-untuk-Chatbot-200a3b10c09780369b37fa4e1157054a?source=copy_link" target="_blank" class="text-gray-400 hover:text-[#3ABEF9] transition-colors duration-300">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/e/e9/Notion-logo.svg" alt="Notion" class="h-6 w-6">
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Footer Bottom -->
+            <div class="border-t border-gray-700 pt-6 text-center sm:text-left">
+                <div class="text-center lg:text-center text-gray-500 text-sm">
+                    © 2025 AI Wavice. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const closeMenuButton = document.getElementById('close-menu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        });
+        
+        closeMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.remove('open');
+            document.body.style.overflow = '';
+        });
+        
+        // Close mobile menu when clicking on a link
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+                document.body.style.overflow = '';
+            });
+        });
+        
+        // Accordion functionality
+        const accordionToggles = document.querySelectorAll('.accordion-toggle');
+        
+        accordionToggles.forEach(toggle => {
+            toggle.addEventListener('click', () => {
+                const content = toggle.nextElementSibling;
+                const icon = toggle.querySelector('.accordion-icon');
+                
+                // Close all other accordion items
+                accordionToggles.forEach(otherToggle => {
+                    if (otherToggle !== toggle) {
+                        const otherContent = otherToggle.nextElementSibling;
+                        const otherIcon = otherToggle.querySelector('.accordion-icon');
+                        
+                        otherContent.classList.remove('open');
+                        otherIcon.classList.remove('open');
+                    }
+                });
+                
+                // Toggle current item
+                content.classList.toggle('open');
+                icon.classList.toggle('open');
+            });
+        });
+        
+        // Navbar scroll behavior
+        let lastScroll = 0;
+        const navbar = document.getElementById('navbar');
+        
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (window.innerWidth < 768) { // Mobile behavior
+                if (currentScroll <= 0) {
+                    navbar.classList.remove('hidden');
+                }
+                
+                if (currentScroll > lastScroll && currentScroll > 100) {
+                    // Scrolling down
+                    navbar.classList.add('hidden');
+                } else if (currentScroll < lastScroll) {
+                    // Scrolling up
+                    navbar.classList.remove('hidden');
+                }
+            }
+            
+            lastScroll = currentScroll;
+        });
+        
+        // Highlight active nav link on scroll
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('nav a, #mobile-menu a');
+        
+        window.addEventListener('scroll', () => {
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('text-[#3ABEF9]');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('text-[#3ABEF9]');
+                }
+            });
+        });
+        
+        // Initialize fade-up animations for mobile
+        if (window.innerWidth < 768) {
+            const fadeUpElements = document.querySelectorAll('.fade-up');
+            fadeUpElements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+            });
+            
+            // Trigger animations when elements come into view
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animation = 'fadeUp 0.6s forwards';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            fadeUpElements.forEach(el => observer.observe(el));
+        }
+    </script>
+</body>
+</html>
